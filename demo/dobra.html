@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pl"> <!-- POPRAWIONE 3.1.1: ustawiony język strony -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Szkolne koło fotograficzne (wersja poprawiona)</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; font-size: 18px; line-height: 1.5; color: #222222; }
+    header { background: #eef3f8; padding: 15px 20px; }
+    .logo { width: 60px; height: 60px; }
+    h1 { margin: 5px 0 10px; color: #1f4e79; }
+    nav a { display: inline-block; margin-right: 20px; padding: 5px 0; }
+    a { color: #1f4e79; }
+    main { max-width: 800px; padding: 10px 20px; }
+
+    /* POPRAWIONE 1.4.3: ciemny tekst na białym tle, kontrast 12,6:1 */
+    main p, main li { color: #333333; }
+
+    /* POPRAWIONE 2.4.7: wyraźna ramka fokusu */
+    a:focus, input:focus, button:focus { outline: 4px solid #c2410c; outline-offset: 2px; }
+
+    h2 { font-size: 26px; color: #1f4e79; margin: 25px 0 10px; }
+    .zdjecie { width: 100%; max-width: 480px; }
+    label { display: block; margin-bottom: 8px; }
+    input { display: block; width: 100%; max-width: 350px; box-sizing: border-box;
+      margin-bottom: 5px; padding: 8px; font-size: 18px; border: 1px solid #666666; }
+    input[aria-invalid="true"] { border: 2px solid #b3261e; }
+    button { padding: 10px 20px; background: #1f4e79; color: #ffffff; border: 0;
+      font-size: 18px; font-weight: bold; cursor: pointer; }
+    main .blad { color: #b3261e; margin: 0 0 15px; }
+    footer { background: #eef3f8; padding: 10px 20px; }
+
+    /* link jest schowany nad stroną i pokazuje się po naciśnięciu Tab */
+    .pomin { position: absolute; top: -100px; left: 10px; padding: 10px; background: #ffffff; }
+    .pomin:focus { top: 10px; }
+  </style>
+</head>
+<body>
+
+<!-- DODATEK 2.4.1: link, który pozwala pominąć menu -->
+<a class="pomin" href="#tresc">Przejdź do treści</a>
+
+<header>
+  <!-- POPRAWIONE 4.1.2: alt obrazka jest nazwą linku -->
+  <a href="#"><img class="logo" alt="Początek strony" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'>
+    <rect x='4' y='16' width='52' height='34' rx='5' fill='midnightblue'/>
+    <rect x='20' y='9' width='20' height='10' fill='midnightblue'/>
+    <circle cx='30' cy='33' r='12' fill='white'/>
+    <circle cx='30' cy='33' r='7' fill='steelblue'/></svg>"></a>
+  <h1>Szkolne koło fotograficzne</h1>
+  <nav>
+    <a href="#o-kole">O kole</a>
+    <a href="#zapisy">Zapisy</a>
+    <a href="#plan">Plan spotkań</a>
+  </nav>
+</header>
+
+<main id="tresc">
+  <!-- POPRAWIONE 1.3.1: prawdziwe nagłówki, po h1 jest h2 -->
+  <h2 id="o-kole">O kole</h2>
+  <p>Spotykamy się raz w tygodniu i uczymy się robić lepsze zdjęcia. Nie trzeba mieć
+    aparatu, wystarczy telefon. Na koniec roku robimy wystawę na korytarzu.</p>
+
+  <!-- POPRAWIONE 1.1.1: alt mówi, co jest na obrazku -->
+  <img class="zdjecie" alt="Zachód słońca nad jeziorem, w tle dwie góry" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 270'>
+    <rect width='480' height='270' fill='lightsalmon'/>
+    <circle cx='330' cy='120' r='38' fill='gold'/>
+    <polygon points='0,200 130,60 260,200' fill='slategray'/>
+    <polygon points='170,200 300,100 480,200' fill='darkslategray'/>
+    <rect y='200' width='480' height='70' fill='steelblue'/></svg>">
+
+  <!-- LEPIEJ 2.4.4: z samego linku wiadomo, dokąd prowadzi -->
+  <p>Sprawdź <a href="#plan">plan spotkań koła od stycznia do marca</a>.</p>
+
+  <h2 id="zapisy">Zapisy</h2>
+  <!-- novalidate wyłącza dymki przeglądarki, bo mamy własne komunikaty -->
+  <form id="formularz" novalidate>
+    <!-- POPRAWIONE 3.3.2: każde pole ma swoją etykietę label -->
+    <label for="imie">Imię (wymagane)</label>
+    <input type="text" id="imie" autocomplete="given-name" required aria-describedby="blad-imie">
+    <p class="blad" id="blad-imie"></p>
+
+    <label for="email">Adres e-mail (wymagany)</label>
+    <input type="email" id="email" autocomplete="email" required aria-describedby="blad-email">
+    <p class="blad" id="blad-email"></p>
+
+    <!-- POPRAWIONE 2.1.1 i 4.1.2: prawdziwy przycisk, działa Tab, Enter i spacja -->
+    <button type="submit">Zapisz się</button>
+    <!-- POPRAWIONE 4.1.3: role="status", czytnik sam odczyta ten komunikat -->
+    <p id="komunikat" role="status"></p>
+  </form>
+
+  <h2 id="plan">Plan spotkań</h2>
+  <p>Wtorki, godz. 15:30, sala 12.</p>
+  <ul>
+    <li>styczeń: zdjęcia nocne</li>
+    <li>luty: portret</li>
+    <li>marzec: zdjęcia w ruchu</li>
+  </ul>
+</main>
+
+<footer>Strona przykładowa na lekcję. Formularz niczego nie wysyła.</footer>
+
+<script>
+  var imie = document.getElementById("imie");
+  var email = document.getElementById("email");
+  var komunikat = document.getElementById("komunikat");
+
+  // wpisuje błąd pod polem, pusty tekst oznacza, że pole jest dobre
+  function pokazBlad(pole, tekst) {
+    document.getElementById("blad-" + pole.id).textContent = tekst;
+    pole.setAttribute("aria-invalid", tekst != "");
+  }
+
+  document.getElementById("formularz").addEventListener("submit", function (e) {
+    e.preventDefault(); // nic nie wysyłamy
+    var bladImie = "";
+    var bladEmail = "";
+
+    // POPRAWIONE 3.3.1: komunikat mówi, co jest źle i jak to poprawić
+    if (imie.value.trim() == "") bladImie = "Błąd: wpisz swoje imię.";
+    if (email.value == "") bladEmail = "Błąd: wpisz adres e-mail, np. jan@poczta.pl";
+    else if (!email.value.includes("@")) bladEmail = "Błąd: brakuje znaku @. Wpisz np. jan@poczta.pl";
+    else if (!/^\S+@\S+\.\S+$/.test(email.value)) bladEmail = "Błąd: adres jest niepełny. Wpisz np. jan@poczta.pl";
+
+    pokazBlad(imie, bladImie);
+    pokazBlad(email, bladEmail);
+    komunikat.textContent = "";
+
+    // fokus idzie do pierwszego złego pola, wtedy czytnik odczyta też jego błąd
+    if (bladImie != "") imie.focus();
+    else if (bladEmail != "") email.focus();
+    else komunikat.textContent = "Dziękujemy, formularz jest wypełniony dobrze. To tylko przykład, nic nie zostało wysłane.";
+  });
+</script>
+</body>
+</html>
